@@ -83,3 +83,37 @@ element, giving an overall O(n) algorithm.
 =================================================
 
 """
+
+
+
+def first_repeating_brute(nums):
+    first_index = len(nums)
+
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] == nums[j]:
+                if j < first_index:
+                    first_index = j
+
+    if first_index == len(nums):
+        return -1
+
+    return nums[first_index]
+
+
+
+def first_repeating_fast(nums):
+    seen = set()
+
+    for num in nums:
+        if num in seen:
+            return num
+        seen.add(num)
+
+    return -1
+
+
+nums = list(map(int, input("Enter numbers separated by spaces: ").split()))
+
+print("Brute Force Result =", first_repeating_brute(nums))
+print("Optimized Result =", first_repeating_fast(nums))
