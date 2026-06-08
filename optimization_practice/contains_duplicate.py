@@ -63,3 +63,35 @@ Optimized:   False  # O(n)
 =================================================
 
 """
+
+
+
+def has_duplicate_brute(nums):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] == nums[j]:
+                return True
+    return False
+
+
+
+def has_duplicate_fast(nums):
+    seen = set()
+
+    for num in nums:
+        if num in seen:
+            return True
+        seen.add(num)
+
+    return False
+
+
+n = int(input("Enter the number of elements: "))
+
+nums = []
+for i in range(n):
+    num = int(input(f"Enter element {i + 1}: "))
+    nums.append(num)
+
+print("Brute Force Result:", has_duplicate_brute(nums))
+print("Optimized Result:", has_duplicate_fast(nums))
